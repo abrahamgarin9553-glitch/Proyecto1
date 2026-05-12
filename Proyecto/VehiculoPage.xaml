@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Proyecto.VehiculoPage"
+              Title="Mi Vehículo" BackgroundColor="#0A0A0F">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <!-- Avatar -->
+            <Border BackgroundColor="#111118" Stroke="#1E1E2A"
+                    StrokeShape="RoundRectangle 20" Padding="20"
+                    HorizontalOptions="Center">
+                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                    <Label Text="🚗" FontSize="56" HorizontalOptions="Center"/>
+                    <Label x:Name="lblNombreVeh" Text="Mi Vehículo"
+                           FontSize="18" FontAttributes="Bold"
+                           TextColor="#f0a500" HorizontalOptions="Center"/>
+                    <Label x:Name="lblPlacaVeh" Text="—"
+                           FontSize="13" TextColor="#444"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Campos -->
+            <Label Text="DATOS DEL VEHÍCULO" FontSize="10"
+                   TextColor="#555" CharacterSpacing="2"/>
+
+            <Border BackgroundColor="#111118" Stroke="#1E1E2A"
+                    StrokeShape="RoundRectangle 16" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Entry x:Name="entNombre" Placeholder="Nombre / Apodo"
+                           PlaceholderColor="#333" TextColor="White"
+                           BackgroundColor="Transparent"/>
+                    <BoxView HeightRequest="1" Color="#1E1E2A"/>
+                    <Entry x:Name="entMarca" Placeholder="Marca"
+                           PlaceholderColor="#333" TextColor="White"
+                           BackgroundColor="Transparent"/>
+                    <BoxView HeightRequest="1" Color="#1E1E2A"/>
+                    <Entry x:Name="entModelo" Placeholder="Modelo"
+                           PlaceholderColor="#333" TextColor="White"
+                           BackgroundColor="Transparent"/>
+                    <BoxView HeightRequest="1" Color="#1E1E2A"/>
+                    <Entry x:Name="entAño" Placeholder="Año" Keyboard="Numeric"
+                           PlaceholderColor="#333" TextColor="White"
+                           BackgroundColor="Transparent"/>
+                    <BoxView HeightRequest="1" Color="#1E1E2A"/>
+                    <Entry x:Name="entPlaca" Placeholder="Placa"
+                           PlaceholderColor="#333" TextColor="White"
+                           BackgroundColor="Transparent"/>
+                    <BoxView HeightRequest="1" Color="#1E1E2A"/>
+                    <Entry x:Name="entKm" Placeholder="Kilometraje actual" Keyboard="Numeric"
+                           PlaceholderColor="#333" TextColor="White"
+                           BackgroundColor="Transparent"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="💾 Guardar cambios"
+                    BackgroundColor="#f0a500" TextColor="#000"
+                    FontAttributes="Bold" CornerRadius="12"
+                    HeightRequest="50" Clicked="GuardarVehiculo"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

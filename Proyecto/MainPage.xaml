@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Proyecto.MainPage"
+             Title="AutoAgenda"
+             BackgroundColor="#0A0A0F">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,40" Spacing="0">
+
+            <!-- Header -->
+            <HorizontalStackLayout Spacing="12" Margin="0,0,0,28">
+                <Border BackgroundColor="#f0a500"
+                        StrokeShape="RoundRectangle 14"
+                        WidthRequest="46" HeightRequest="46"
+                        Stroke="Transparent">
+                    <Label Text="🚗" FontSize="22"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label x:Name="lblSaludo" Text="Bienvenido"
+                           FontSize="11" TextColor="#555" 
+                           CharacterSpacing="2"/>
+                    <Label x:Name="lblVehiculo" Text="AutoAgenda Pro"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="#F0F0F0"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!-- Fila 1 -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="12"
+                  Margin="0,0,0,12">
+                <!-- Servicios -->
+                <Border Grid.Column="0" BackgroundColor="#111118"
+                        Stroke="#1E1E2A" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18"
+                        x:Name="cardServicios">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Servicios"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="18,16" Spacing="6">
+                        <Label Text="🔧" FontSize="26"/>
+                        <Label x:Name="numServicios" Text="0"
+                               FontSize="32" FontAttributes="Bold"
+                               TextColor="#f0a500"/>
+                        <Label Text="SERVICIOS" FontSize="10"
+                               TextColor="#444" CharacterSpacing="2"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Gastos -->
+                <Border Grid.Column="1" BackgroundColor="#111118"
+                        Stroke="#1E1E2A" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Gastos"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="18,16" Spacing="6">
+                        <Label Text="💰" FontSize="26"/>
+                        <Label x:Name="numGastos" Text="$0"
+                               FontSize="28" FontAttributes="Bold"
+                               TextColor="#2ec47a"/>
+                        <Label Text="GASTOS" FontSize="10"
+                               TextColor="#444" CharacterSpacing="2"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Fila 2 -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="12"
+                  Margin="0,0,0,12">
+                <!-- Documentos -->
+                <Border Grid.Column="0" BackgroundColor="#111118"
+                        Stroke="#1E1E2A" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Documentos"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="18,16" Spacing="6">
+                        <Label Text="📄" FontSize="26"/>
+                        <Label x:Name="numDocumentos" Text="0"
+                               FontSize="32" FontAttributes="Bold"
+                               TextColor="#9b67e0"/>
+                        <Label Text="DOCUMENTOS" FontSize="10"
+                               TextColor="#444" CharacterSpacing="2"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Compras -->
+                <Border Grid.Column="1" BackgroundColor="#111118"
+                        Stroke="#1E1E2A" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Compras"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="18,16" Spacing="6">
+                        <Label Text="🛒" FontSize="26"/>
+                        <Label x:Name="numCompras" Text="0"
+                               FontSize="32" FontAttributes="Bold"
+                               TextColor="#4a8fe0"/>
+                        <Label Text="COMPRAS" FontSize="10"
+                               TextColor="#444" CharacterSpacing="2"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Fila 3 — Notas y Vehículo -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,0,0,28">
+                <Border Grid.Column="0" BackgroundColor="#111118"
+                        Stroke="#1E1E2A" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Notas"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="18,16" Spacing="6">
+                        <Label Text="📝" FontSize="26"/>
+                        <Label x:Name="numNotas" Text="0"
+                               FontSize="32" FontAttributes="Bold"
+                               TextColor="#e05c2a"/>
+                        <Label Text="NOTAS" FontSize="10"
+                               TextColor="#444" CharacterSpacing="2"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" BackgroundColor="#111118"
+                        Stroke="#1E1E2A" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCardTapped" CommandParameter="Vehiculo"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="18,16" Spacing="6">
+                        <Label Text="🚗" FontSize="26"/>
+                        <Label x:Name="lblKmDash" Text="—"
+                               FontSize="22" FontAttributes="Bold"
+                               TextColor="#e04a4a"/>
+                        <Label Text="VEHÍCULO" FontSize="10"
+                               TextColor="#444" CharacterSpacing="2"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Preview últimos servicios -->
+            <Label Text="PRÓXIMOS SERVICIOS" FontSize="10"
+                   TextColor="#444" CharacterSpacing="2"
+                   Margin="0,0,0,10"/>
+            <CollectionView x:Name="previewServicios" HeightRequest="160">
+                <CollectionView.EmptyView>
+                    <Label Text="Sin servicios pendientes ✓"
+                           TextColor="#333" FontSize="13"
+                           HorizontalOptions="Center" Margin="0,20"/>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#111118" Stroke="#1E1E2A"
+                                StrokeShape="RoundRectangle 12" Margin="0,4" Padding="14,12">
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="🔧" FontSize="16" VerticalOptions="Center"/>
+                                <VerticalStackLayout VerticalOptions="Center">
+                                    <Label Text="{Binding Nombre}" TextColor="#E0E0E0" FontSize="14"/>
+                                    <Label Text="{Binding Fecha}" TextColor="#444" FontSize="11"/>
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

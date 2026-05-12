@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Proyecto.ComprasPage"
+             Title="Compras" BackgroundColor="#0A0A0F">
+    <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0" BackgroundColor="#111118" Stroke="#1E1E2A"
+                StrokeShape="RoundRectangle 0,0,20,20" Padding="20,16">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="NUEVA COMPRA" FontSize="10"
+                       TextColor="#4a8fe0" CharacterSpacing="2"/>
+                <Entry x:Name="entProducto" Placeholder="Producto o refacción"
+                       PlaceholderColor="#333" TextColor="White"
+                       BackgroundColor="#0A0A0F" FontSize="15"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Entry x:Name="entPrecio" Grid.Column="0"
+                           Placeholder="Precio est." Keyboard="Numeric"
+                           PlaceholderColor="#333" TextColor="White"
+                           BackgroundColor="#0A0A0F"/>
+                    <Button Text="+ Agregar" Grid.Column="1"
+                            BackgroundColor="#4a8fe0" TextColor="White"
+                            FontAttributes="Bold" CornerRadius="10"
+                            HeightRequest="44" WidthRequest="110"
+                            Clicked="AgregarCompra"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView x:Name="listaCompras" Grid.Row="1" Margin="16,12">
+            <CollectionView.EmptyView>
+                <Label Text="Lista de compras vacía 🛒"
+                       TextColor="#333" HorizontalOptions="Center" Margin="0,40"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#111118" Stroke="#1E1E2A"
+                            StrokeShape="RoundRectangle 14" Margin="0,4" Padding="16,12">
+                        <HorizontalStackLayout Spacing="12">
+                            <CheckBox x:Name="chk" IsChecked="{Binding Comprado}"
+                                      Color="#4a8fe0"
+                                      CheckedChanged="OnCheckChanged"/>
+                            <VerticalStackLayout HorizontalOptions="StartAndExpand"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Producto}" TextColor="#E8E8E8" FontSize="14"/>
+                                <Label Text="{Binding Precio}" TextColor="#4a8fe0" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

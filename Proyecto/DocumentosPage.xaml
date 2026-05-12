@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Proyecto.DocumentosPage"
+             Title="Documentos" BackgroundColor="#0A0A0F">
+    <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0" BackgroundColor="#111118" Stroke="#1E1E2A"
+                StrokeShape="RoundRectangle 0,0,20,20" Padding="20,16">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="NUEVO DOCUMENTO" FontSize="10"
+                       TextColor="#9b67e0" CharacterSpacing="2"/>
+                <Entry x:Name="entNomDoc" Placeholder="Nombre del documento"
+                       PlaceholderColor="#333" TextColor="White"
+                       BackgroundColor="#0A0A0F" FontSize="15"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Entry x:Name="entVencimiento" Grid.Column="0"
+                           Placeholder="Vencimiento (dd/mm/aaaa)"
+                           PlaceholderColor="#333" TextColor="White"
+                           BackgroundColor="#0A0A0F"/>
+                    <Button Text="+ Agregar" Grid.Column="1"
+                            BackgroundColor="#9b67e0" TextColor="White"
+                            FontAttributes="Bold" CornerRadius="10"
+                            HeightRequest="44" WidthRequest="110"
+                            Clicked="AgregarDocumento"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView x:Name="listaDocumentos" Grid.Row="1" Margin="16,12">
+            <CollectionView.EmptyView>
+                <Label Text="Sin documentos registrados"
+                       TextColor="#333" HorizontalOptions="Center" Margin="0,40"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#111118" Stroke="#1E1E2A"
+                            StrokeShape="RoundRectangle 14" Margin="0,4" Padding="16,12">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border Grid.Column="0" BackgroundColor="#9b67e020"
+                                    StrokeShape="RoundRectangle 8"
+                                    WidthRequest="36" HeightRequest="36"
+                                    Stroke="Transparent" Margin="0,0,12,0">
+                                <Label Text="📄" FontSize="16"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Label Grid.Column="1" Text="{Binding Nombre}"
+                                   TextColor="#E8E8E8" FontSize="14"
+                                   VerticalOptions="Center"/>
+                            <Label Grid.Column="2" Text="{Binding Vencimiento}"
+                                   TextColor="#9b67e0" FontSize="11"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
